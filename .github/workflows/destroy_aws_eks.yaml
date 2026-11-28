@@ -1,5 +1,5 @@
 name: destroy aws eks
-run-name: "destroy: aws, all, all, eks_*"
+run-name: "destroy: aws/all/all, eks_*"
 
 on:
   schedule:
@@ -17,6 +17,7 @@ jobs:
     with:
       aws_account: all
       aws_region: all
-      filter: eks_*
       terragrunt_action: destroy
+      terragrunt_filter: eks_*
+      working_dir: aws
     secrets: inherit

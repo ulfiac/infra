@@ -1,12 +1,9 @@
 name: reusable deploy aws regions
-run-name: "${{ inputs.terragrunt_action }}: aws, ${{ inputs.aws_account }}, ${{ inputs.aws_region }}, ${{ inputs.filter }}"
+run-name: "${{ inputs.terragrunt_action }}: ${{ inputs.working_dir }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
 
 on:
   workflow_call:
     inputs:
-      aws_account:
-        required: true
-        type: string
       aws_region:
         required: true
         type: string
@@ -14,10 +11,10 @@ on:
         default: false
         required: false
         type: boolean
-      filter:
+      terragrunt_action:
         required: true
         type: string
-      terragrunt_action:
+      terragrunt_filter:
         required: true
         type: string
       terragrunt_parallelism:
@@ -28,14 +25,11 @@ on:
         default: true
         required: false
         type: boolean
+      working_dir:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
-      aws_account:
-        default: mgmt
-        options:
-          - mgmt
-        required: true
-        type: choice
       aws_region:
         default: all
         options:
@@ -50,10 +44,6 @@ on:
         default: false
         required: false
         type: boolean
-      filter:
-        default: all
-        required: true
-        type: string
       terragrunt_action:
         default: plan
         options:
@@ -63,6 +53,10 @@ on:
           - destroy
         required: true
         type: choice
+      terragrunt_filter:
+        default: all
+        required: true
+        type: string
       terragrunt_parallelism:
         default: true
         required: false
@@ -71,6 +65,10 @@ on:
         default: true
         required: false
         type: boolean
+      working_dir:
+        default: "aws/mgmt"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -78,29 +76,37 @@ permissions:
 
 jobs:
   setup-matrix:
-    name: "setup region matrix (${{ inputs.aws_account }})"
+    name: "setup region matrix"
     runs-on: ubuntu-26.04
     outputs:
+      account: ${{ steps.set-regions.outputs.account }}
+      provider: ${{ steps.set-regions.outputs.provider }}
       regions: ${{ steps.set-regions.outputs.regions }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: set-regions
         env:
-          AWS_ACCOUNT_INPUT: ${{ inputs.aws_account }}
           AWS_REGION_INPUT: ${{ inputs.aws_region }}
           TERRAGRUNT_ACTION_INPUT: ${{ inputs.terragrunt_action }}
+          WORKING_DIR: ${{ inputs.working_dir }}
         run: |
           set -euo pipefail
 
-          account_dir="terragrunt/aws/$AWS_ACCOUNT_INPUT"
+          working_dir="${WORKING_DIR#./}"  # remove leading ./ if any
+          working_dir="${working_dir%/}"   # remove trailing slash if any
+
+          find_dir="./terragrunt/$working_dir"
+
+          account="${working_dir#*/}"      # extract the account from the working directory (second segment)
+          provider="${working_dir%%/*}"    # extract the provider from the working directory (first segment)
 
           # one name per line in, JSON array out
           to_json_array() { jq -Rnc '[inputs]'; }
 
           if [ "$AWS_REGION_INPUT" = "all" ]; then
-            regions="$(find "$account_dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | to_json_array)"
+            regions="$(find "$find_dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | to_json_array)"
           else
-            regions="$(echo "$AWS_REGION_INPUT" | to_json_array)"
+            regions="$(printf '%s\n' "$AWS_REGION_INPUT" | to_json_array)"
           fi
 
           # the matrix runs one region at a time, in this order:
@@ -111,7 +117,11 @@ jobs:
             regions="$(jq -c 'sort_by(. != "_global")' <<< "$regions")"   # _global first
           fi
 
-          echo "regions=$regions" >> "$GITHUB_OUTPUT"
+          {
+            echo "account=$account"
+            echo "provider=$provider"
+            echo "regions=$regions"
+          } >> "$GITHUB_OUTPUT"
 
   deploy-aws-regions:
     name: ${{ matrix.aws_region }}
@@ -125,10 +135,10 @@ jobs:
     with:
       aws_region: ${{ matrix.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
-      github_environment: aws_${{ inputs.aws_account }}
+      github_environment: ${{ needs.setup-matrix.outputs.provider }}_${{ needs.setup-matrix.outputs.account }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
-      terragrunt_filter: ${{ inputs.filter == 'all' && './**' || inputs.filter }}
+      terragrunt_filter: ${{ inputs.terragrunt_filter == 'all' && './**' || inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
-      working_dir: "./aws/${{ inputs.aws_account }}/${{ matrix.aws_region }}"
+      working_dir: "${{ inputs.working_dir }}/${{ matrix.aws_region }}"
     secrets: inherit
