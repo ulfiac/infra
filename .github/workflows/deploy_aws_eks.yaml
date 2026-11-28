@@ -1,6 +1,6 @@
 name: deploy aws eks
 run-name: >-
-  deploy: aws, all, all, ${{ format('eks_*{0}{1}{2}',
+  deploy: aws/all/all, ${{ format('eks_*{0}{1}{2}',
     !inputs.eks_cluster && ',!eks_cluster*' || '',
     !inputs.eks_runner && ',!eks_runner*' || '',
     !inputs.eks_vpc && ',!eks_vpc*' || '') }}
@@ -49,8 +49,9 @@ jobs:
     with:
       aws_account: all
       aws_region: all
-      filter: ${{ needs.setup_filter.outputs.filter }}
       terragrunt_action: plan
+      terragrunt_filter: ${{ needs.setup_filter.outputs.filter }}
+      working_dir: aws
     secrets: inherit
 
   get-approval:
@@ -71,6 +72,7 @@ jobs:
     with:
       aws_account: all
       aws_region: all
-      filter: ${{ needs.setup_filter.outputs.filter }}
       terragrunt_action: apply
+      terragrunt_filter: ${{ needs.setup_filter.outputs.filter }}
+      working_dir: aws
     secrets: inherit

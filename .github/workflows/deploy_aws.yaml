@@ -1,5 +1,5 @@
 name: deploy aws
-run-name: "${{ inputs.terragrunt_action }}: aws, ${{ inputs.aws_account }}, ${{ inputs.aws_region }}, ${{ inputs.filter }}"
+run-name: "${{ inputs.terragrunt_action }}: aws/${{ inputs.aws_account }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ on:
           - us-east-2
         required: true
         type: choice
-      filter:
+      terragrunt_filter:
         default: all
         required: true
         type: string
@@ -86,10 +86,11 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
-      filter: ${{ inputs.filter }}
       terragrunt_action: ${{ needs.set-plan-action.outputs.plan_action }}
+      terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
+      working_dir: aws
     secrets: inherit
 
   get-approval:
@@ -111,8 +112,9 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
-      filter: ${{ inputs.filter }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
+      terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
+      working_dir: aws
     secrets: inherit
