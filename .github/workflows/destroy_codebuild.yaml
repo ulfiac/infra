@@ -1,5 +1,5 @@
-name: destroy aws eks
-run-name: "destroy: aws/all/all, eks_*"
+name: destroy codebuild_*
+run-name: "destroy: aws/all/all, codebuild_*"
 
 on:
   schedule:
@@ -12,12 +12,12 @@ permissions:
 
 jobs:
   destroy_aws_eks:
-    name: destroy aws eks
+    name: destroy codebuild_*
     uses: ./.github/workflows/reusable_deploy_aws_accounts.yaml
     with:
       aws_account: all
       aws_region: all
       terragrunt_action: destroy
-      terragrunt_filter: eks_*
+      terragrunt_filter: codebuild_*
       working_dir: aws
     secrets: inherit
