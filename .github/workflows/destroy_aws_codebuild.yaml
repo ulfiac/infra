@@ -1,4 +1,4 @@
-name: destroy codebuild_*
+name: destroy aws codebuild
 run-name: "destroy: aws/all/all, codebuild_*"
 
 on:
@@ -11,8 +11,8 @@ permissions:
   id-token: write
 
 jobs:
-  destroy_aws_eks:
-    name: destroy codebuild_*
+  destroy_aws_codebuild:
+    name: destroy aws codebuild
     uses: ./.github/workflows/reusable_deploy_aws_accounts.yaml
     with:
       aws_account: all
