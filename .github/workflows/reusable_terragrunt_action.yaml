@@ -99,7 +99,7 @@ jobs:
           WORKING_DIR: ${{ inputs.working_dir }}
         run: |
           codebuild_runner="codebuild-eks-runner-${AWS_REGION}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          github_image='ghcr.io/ulfiac/terragrunt-runner:1.2.2@sha256:b75c497bb72dab6cca37198ecf2367dfde50a912f52750bb8beeeefada56c58b'
+          github_image='ghcr.io/ulfiac/terragrunt-runner:1.2.2@sha256:8181cd31bc9942aac9301a32e0d2bbf2245553644a99148914b0b666e2ce4699'
           github_runner='ubuntu-26.04'
 
           working_dir="${WORKING_DIR#./}"
