@@ -8,22 +8,13 @@ variable "log_bucket_arn" {
   type        = string
 }
 
-variable "private_subnets" {
-  description = "The private subnets for the VPC"
-  type        = list(string)
-}
-
-variable "public_subnets" {
-  description = "The public subnets for the VPC"
-  type        = list(string)
-}
-
-variable "vpc_cidr" {
-  description = "The CIDR block for the VPC"
+variable "name_prefix" {
+  default     = "codebuild-runner"
+  description = "The name prefix for the module's resources"
   type        = string
 }
 
-variable "name_prefix" {
-  description = "The name prefix for the module's resources"
+variable "vpc_cidr_block" {
+  description = "The CIDR block for the VPC"
   type        = string
 }

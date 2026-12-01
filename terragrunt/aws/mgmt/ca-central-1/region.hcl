@@ -1,3 +1,4 @@
 locals {
   aws_region = "ca-central-1"
+  azs        = ["ca-central-1a", "ca-central-1b", "ca-central-1d"]
 }

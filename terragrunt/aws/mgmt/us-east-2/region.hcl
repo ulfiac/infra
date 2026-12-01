@@ -1,5 +1,6 @@
 locals {
   aws_region = "us-east-2"
+  azs        = ["us-east-2a", "us-east-2b", "us-east-2c"]
 
   eks_isolated_subnets = { # isolated subnet block 10.1.48.0/21
     "us-east-2a" = "10.1.48.0/23"

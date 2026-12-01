@@ -1,3 +1,13 @@
+output "intra_subnet_ids" {
+  description = "List of IDs of intra subnets"
+  value       = module.vpc.intra_subnets
+}
+
+output "intra_subnet_arns" {
+  description = "List of ARNs of intra subnets"
+  value       = module.vpc.intra_subnet_arns
+}
+
 output "private_subnet_ids" {
   description = "List of IDs of private subnets"
   value       = module.vpc.private_subnets
