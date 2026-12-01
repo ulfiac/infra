@@ -15,10 +15,6 @@ dependency "log_bucket" {
 }
 
 inputs = {
-  azs             = ["us-east-2a", "us-east-2b", "us-east-2c"]
-  log_bucket_arn  = dependency.log_bucket.outputs.log_bucket_arn
-  name_prefix     = "codebuild-runner"
-  private_subnets = ["10.100.1.0/24", "10.100.2.0/24", "10.100.3.0/24"]
-  public_subnets  = ["10.100.101.0/24", "10.100.102.0/24", "10.100.103.0/24"]
-  vpc_cidr        = "10.100.0.0/16"
+  log_bucket_arn = dependency.log_bucket.outputs.log_bucket_arn
+  vpc_cidr_block = include.root.locals.merged_vars.cidr_blocks.codebuild[include.root.locals.merged_vars.aws_region]
 }
