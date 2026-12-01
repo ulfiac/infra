@@ -35,15 +35,15 @@ Terraform module to create a VPC for use by CodeBuild projects.
 |------|-------------|------|---------|:--------:|
 | azs | The availability zones for the VPC | `list(string)` | n/a | yes |
 | log\_bucket\_arn | ARN of the S3 bucket to store logs | `string` | n/a | yes |
-| name\_prefix | The name prefix for the module's resources | `string` | n/a | yes |
-| private\_subnets | The private subnets for the VPC | `list(string)` | n/a | yes |
-| public\_subnets | The public subnets for the VPC | `list(string)` | n/a | yes |
-| vpc\_cidr | The CIDR block for the VPC | `string` | n/a | yes |
+| name\_prefix | The name prefix for the module's resources | `string` | `"codebuild-runner"` | no |
+| vpc\_cidr\_block | The CIDR block for the VPC | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
+| intra\_subnet\_arns | List of ARNs of intra subnets |
+| intra\_subnet\_ids | List of IDs of intra subnets |
 | private\_subnet\_arns | List of ARNs of private subnets |
 | private\_subnet\_ids | List of IDs of private subnets |
 | public\_subnet\_arns | List of ARNs of public subnets |
