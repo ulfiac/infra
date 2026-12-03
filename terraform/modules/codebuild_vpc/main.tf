@@ -15,9 +15,9 @@ locals {
   name_vpc_flow_log    = "${var.name_prefix}-${local.aws_region}"
 
   subnets = {
-    private = cidrsubnets(local.cidr_blocks.private, 2, 2, 2, 2) # split into 4 subnets
-    public  = cidrsubnets(local.cidr_blocks.public, 2, 2, 2, 2)  # split into 4 subnets
-    intra   = cidrsubnets(local.cidr_blocks.intra, 2, 2, 2, 2)   # split into 4 subnets
+    private = cidrsubnets(local.cidr_blocks.private, 2, 2) # split into 4 subnets
+    public  = cidrsubnets(local.cidr_blocks.public, 2, 2)  # split into 4 subnets
+    intra   = cidrsubnets(local.cidr_blocks.intra, 2, 2)   # split into 4 subnets
   }
 }
 
