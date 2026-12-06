@@ -34,7 +34,7 @@ data "aws_iam_policy_document" "eks_runner_service_role" {
       "codeconnections:GetConnectionToken",
       "codeconnections:UseConnection",
     ]
-    resources = [var.github_connection_arn]
+    resources = [data.aws_codestarconnections_connection.github.arn]
   }
 
   statement {

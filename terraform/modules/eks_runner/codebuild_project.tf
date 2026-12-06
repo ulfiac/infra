@@ -24,7 +24,7 @@ resource "aws_codebuild_project" "eks_runner" {
 
     auth {
       type     = "CODECONNECTIONS"
-      resource = var.github_connection_arn
+      resource = data.aws_codestarconnections_connection.github.arn
     }
   }
 
@@ -36,8 +36,8 @@ resource "aws_codebuild_project" "eks_runner" {
 
   lifecycle {
     precondition {
-      condition     = !var.verify_github_connection || one(data.aws_codestarconnections_connection.github[*].connection_status) == "AVAILABLE"
-      error_message = "GitHub connection ${var.github_connection_arn} is ${coalesce(one(data.aws_codestarconnections_connection.github[*].connection_status), "not checked")}, not AVAILABLE; complete the pending authorization in the AWS console."
+      condition     = data.aws_codestarconnections_connection.github.connection_status == "AVAILABLE"
+      error_message = "GitHub connection ${data.aws_codestarconnections_connection.github.arn} is ${data.aws_codestarconnections_connection.github.connection_status}, not AVAILABLE; complete the pending authorization in the AWS console."
     }
   }
 
@@ -45,7 +45,6 @@ resource "aws_codebuild_project" "eks_runner" {
     aws_cloudwatch_log_group.eks_runner,
     aws_iam_role_policy_attachment.eks_runner_service_role,
     aws_iam_role_policy_attachment.eks_runner_service_role_ecr,
-    aws_iam_role_policy_attachment.eks_runner_service_role_terraform,
     aws_vpc_security_group_egress_rule.eks_runner_egress,
   ]
 }

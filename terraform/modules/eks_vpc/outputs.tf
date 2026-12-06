@@ -1,49 +1,34 @@
-output "isolated_route_table_id" {
-  description = "The ID of the shared isolated route table"
-  value       = aws_route_table.isolated.id
+output "intra_subnet_ids" {
+  description = "List of IDs of intra subnets"
+  value       = module.vpc.intra_subnets
 }
 
-output "isolated_subnet_ids" {
-  description = "List of isolated subnet IDs"
-  value       = [for az, subnet in aws_subnet.isolated : subnet.id]
-}
-
-output "isolated_subnet_ids_map" {
-  description = "Map of availability zone to isolated subnet ID"
-  value       = { for az, subnet in aws_subnet.isolated : az => subnet.id }
-}
-
-output "private_route_table_id" {
-  description = "The ID of the shared private route table"
-  value       = aws_route_table.private.id
+output "intra_subnet_arns" {
+  description = "List of ARNs of intra subnets"
+  value       = module.vpc.intra_subnet_arns
 }
 
 output "private_subnet_ids" {
-  description = "List of private subnet IDs"
-  value       = [for az, subnet in aws_subnet.private : subnet.id]
+  description = "List of IDs of private subnets"
+  value       = module.vpc.private_subnets
 }
 
-output "private_subnet_ids_map" {
-  description = "Map of availability zone to private subnet ID"
-  value       = { for az, subnet in aws_subnet.private : az => subnet.id }
-}
-
-output "public_route_table_id" {
-  description = "The ID of the shared public route table"
-  value       = aws_route_table.public.id
+output "private_subnet_arns" {
+  description = "List of ARNs of private subnets"
+  value       = module.vpc.private_subnet_arns
 }
 
 output "public_subnet_ids" {
-  description = "List of public subnet IDs"
-  value       = [for az, subnet in aws_subnet.public : subnet.id]
+  description = "List of IDs of public subnets"
+  value       = module.vpc.public_subnets
 }
 
-output "public_subnet_ids_map" {
-  description = "Map of availability zone to public subnet ID"
-  value       = { for az, subnet in aws_subnet.public : az => subnet.id }
+output "public_subnet_arns" {
+  description = "List of ARNs of public subnets"
+  value       = module.vpc.public_subnet_arns
 }
 
 output "vpc_id" {
   description = "The ID of the VPC"
-  value       = aws_vpc.vpc.id
+  value       = module.vpc.vpc_id
 }
