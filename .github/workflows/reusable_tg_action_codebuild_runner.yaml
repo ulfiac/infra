@@ -88,7 +88,6 @@ jobs:
   reusable-tg-action:
     name: "${{ inputs.terragrunt_action }}  ${{ inputs.working_dir }}"
     runs-on: "codebuild-eks-runner-${{ inputs.aws_region }}-${{ github.run_id }}-${{ github.run_attempt }}"
-    container: ghcr.io/ulfiac/terra-runner:1.2.2@sha256:e7f67b9188b637cba858f18ce070fc1a1cc4d96b41ae6c78ca260b32251da825
     concurrency:
        group: tg-${{ inputs.working_dir }}
        cancel-in-progress: false
