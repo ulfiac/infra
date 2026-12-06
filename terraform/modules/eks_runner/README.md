@@ -1,6 +1,6 @@
-# codebuild_runner
+# eks_runner
 
-Terraform module to create projects to be used as GitHub self-hosted runners.
+Terraform module to create a Codebuild project to be used as GitHub self-hosted runners for EKS.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements

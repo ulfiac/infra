@@ -28,8 +28,3 @@ resource "aws_iam_role_policy_attachment" "eks_runner_service_role_ecr" {
   role       = aws_iam_role.eks_runner_service_role.name
   policy_arn = data.aws_iam_policy.amazon_ec2_container_registry_read_only.arn
 }
-
-resource "aws_iam_role_policy_attachment" "eks_runner_service_role_terraform" {
-  role       = aws_iam_role.eks_runner_service_role.name
-  policy_arn = aws_iam_policy.eks_runner_service_role_terraform.arn
-}

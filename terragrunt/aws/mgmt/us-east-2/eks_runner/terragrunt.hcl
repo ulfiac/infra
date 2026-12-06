@@ -1,23 +1,9 @@
-locals {
-  global_region              = read_terragrunt_config("${get_terragrunt_dir()}/../../_global/region.hcl").locals.aws_region
-  mock_github_connection_arn = "arn:aws:codeconnections:${local.global_region}:${include.root.locals.merged_vars.aws_account_id}:connection/00000000-0000-0000-0000-000000000000"
-}
-
 include "root" {
-  path   = find_in_parent_folders("root.hcl")
-  expose = true
+  path = find_in_parent_folders("root.hcl")
 }
 
 include "component" {
   path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/eks_runner.hcl"
-}
-
-dependency "codeconnections" {
-  config_path = "../../_global/codeconnections"
-  mock_outputs = {
-    github_connection_arn = local.mock_github_connection_arn
-  }
-  mock_outputs_allowed_terraform_commands = ["validate", "plan", "show", "destroy"]
 }
 
 dependency "eks_vpc" {
@@ -30,8 +16,6 @@ dependency "eks_vpc" {
 }
 
 inputs = {
-  github_connection_arn    = dependency.codeconnections.outputs.github_connection_arn
-  private_subnet_ids       = dependency.eks_vpc.outputs.private_subnet_ids
-  verify_github_connection = dependency.codeconnections.outputs.github_connection_arn != local.mock_github_connection_arn
-  vpc_id                   = dependency.eks_vpc.outputs.vpc_id
+  private_subnet_ids = dependency.eks_vpc.outputs.private_subnet_ids
+  vpc_id             = dependency.eks_vpc.outputs.vpc_id
 }
