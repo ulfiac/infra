@@ -4,7 +4,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/codebuild_vpc.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/codebuild_vpc.hcl"
 }
 
 dependency "log_bucket" {

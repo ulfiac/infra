@@ -9,7 +9,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/eks_runner.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/eks_runner.hcl"
 }
 
 dependency "codeconnections" {

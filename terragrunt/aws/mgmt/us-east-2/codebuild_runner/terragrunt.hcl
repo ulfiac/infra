@@ -3,7 +3,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/codebuild_runner.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/codebuild_runner.hcl"
 }
 
 dependency "codebuild_vpc" {

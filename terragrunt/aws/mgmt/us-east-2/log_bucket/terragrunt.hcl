@@ -3,5 +3,5 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/log_bucket.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/log_bucket.hcl"
 }
