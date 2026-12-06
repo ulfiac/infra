@@ -4,7 +4,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/cloudtrail.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/cloudtrail.hcl"
 }
 
 dependency "log_bucket" {

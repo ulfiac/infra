@@ -4,7 +4,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/eks_helm.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/eks_helm.hcl"
 }
 
 dependency "eks_cluster" {

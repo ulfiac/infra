@@ -3,7 +3,7 @@ include "root" {
 }
 
 include "component" {
-  path = "${dirname(find_in_parent_folders("root.hcl"))}/_components/credits.hcl"
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/credits.hcl"
 }
 
 dependencies {
