@@ -8,13 +8,13 @@ Terraform module to create a VPC for use by CodeBuild projects.
 | Name | Version |
 |------|---------|
 | terraform | 1.17.2 |
-| aws | 6.73.0 |
+| aws | 6.74.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| aws | 6.73.0 |
+| aws | 6.74.0 |
 
 ## Modules
 
@@ -27,7 +27,7 @@ Terraform module to create a VPC for use by CodeBuild projects.
 
 | Name | Type |
 |------|------|
-| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/6.73.0/docs/data-sources/region) | data source |
+| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/region) | data source |
 
 ## Inputs
 
