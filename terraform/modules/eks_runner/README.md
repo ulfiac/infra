@@ -44,7 +44,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| image | The Docker image used by the CodeBuild runner | `string` | `"ghcr.io/ulfiac/terra-runner:1.2.2@sha256:e7f67b9188b637cba858f18ce070fc1a1cc4d96b41ae6c78ca260b32251da825"` | no |
+| image | The Docker image used by the CodeBuild runner | `string` | `"ghcr.io/ulfiac/terra-runner:1.2.3@sha256:b72788ad9431550816a5771c81920078bb75b065ebcaab384785f4944feee3cc"` | no |
 | private\_subnet\_ids | The IDs of the private subnets in the VPC | `set(string)` | n/a | yes |
 | vpc\_id | The ID of the VPC | `string` | n/a | yes |
 
