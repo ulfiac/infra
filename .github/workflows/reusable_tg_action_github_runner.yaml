@@ -88,7 +88,7 @@ jobs:
   reusable-tg-action:
     name: "${{ inputs.terragrunt_action }}  ${{ inputs.working_dir }}"
     runs-on: ubuntu-26.04
-    container: ghcr.io/ulfiac/terragrunt-runner:1.2.2@sha256:8181cd31bc9942aac9301a32e0d2bbf2245553644a99148914b0b666e2ce4699
+    container: ghcr.io/ulfiac/terragrunt-runner:1.2.3@sha256:9ee33ca13d3654ec14b0305f630cc3ebee355fcd040bbeac9e705d159312d2f8
     concurrency:
        group: tg-${{ inputs.working_dir }}
        cancel-in-progress: false
