@@ -1,0 +1,23 @@
+name: destroy aws eks
+run-name: "destroy: aws/all/all, eks_*"
+
+on:
+  schedule:
+    - cron: "41 3 * * *" # every day at 0341 UTC (10:41pm EST, 11:41pm EDT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  destroy_aws_eks:
+    name: destroy aws eks
+    uses: ./.github/workflows/reusable_deploy_aws_accounts.yaml
+    with:
+      aws_account: all
+      aws_region: all
+      terragrunt_action: destroy
+      terragrunt_filter: eks_*
+      working_dir: aws
+    secrets: inherit
