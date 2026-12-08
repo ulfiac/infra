@@ -2,7 +2,7 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
-include "component" {
+include "unit" {
   path   = "${dirname(find_in_parent_folders("root.hcl"))}/_units/repo.hcl"
   expose = true
 }
