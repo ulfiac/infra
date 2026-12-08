@@ -54,6 +54,7 @@ No modules.
 |------|-------------|
 | security\_group\_id | The ID of the security group for the CodeBuild runner |
 | service\_role\_arn | The ARN of the service role for the CodeBuild runner |
+| service\_role\_name | The name of the service role for the CodeBuild runner |
 <!-- END_TF_DOCS -->
 
 ## Updating This README
