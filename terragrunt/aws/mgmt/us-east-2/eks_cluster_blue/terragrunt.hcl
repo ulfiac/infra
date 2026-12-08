@@ -26,12 +26,12 @@ dependency "eks_vpc" {
 }
 
 inputs = {
+  cluster_admin_role_arns = [
+    dependency.eks_runner.outputs.service_role_arn,
+  ]
   cluster_admin_role_names = [
     include.root.locals.merged_vars.name_admin_role,
     include.root.locals.merged_vars.name_oidc_role_to_assume,
-  ]
-  cluster_admin_role_arns = [
-    dependency.eks_runner.outputs.service_role_arn,
   ]
   eks_cluster_name             = "blue"
   eks_runner_security_group_id = dependency.eks_runner.outputs.security_group_id
