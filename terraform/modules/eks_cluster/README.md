@@ -95,8 +95,8 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| cluster\_admin\_role\_arns | The ARNs of the IAM roles that should have cluster admin privileges | `set(string)` | n/a | yes |
-| cluster\_admin\_role\_names | The names of the IAM roles that should have cluster admin privileges | `set(string)` | n/a | yes |
+| cluster\_admin\_role\_arns | The ARNs of the IAM roles that should have cluster admin privileges | `set(string)` | `[]` | no |
+| cluster\_admin\_role\_names | The names of the IAM roles that should have cluster admin privileges | `set(string)` | `[]` | no |
 | eks\_cluster\_name | The name of the EKS cluster | `string` | n/a | yes |
 | eks\_runner\_security\_group\_id | The security group ID for the EKS runner | `string` | n/a | yes |
 | private\_subnet\_ids | The IDs of the private subnets for the EKS cluster | `set(string)` | n/a | yes |
