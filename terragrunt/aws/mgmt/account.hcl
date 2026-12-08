@@ -17,4 +17,6 @@ locals {
       "ca-central-1" = cidrsubnet("10.101.0.0/16", 6, 2) # 10.101.8.0/22
     }
   }
+
+  name_oidc_role_to_assume = get_env("TG_VAR_OIDC_ROLE_TO_ASSUME")
 }

@@ -1,6 +1,11 @@
 locals {
   aws_region = data.aws_region.current.region
 
+  iam_role_arns_cluster_admin = setunion(
+    var.cluster_admin_role_arns,
+    [for role in data.aws_iam_role.cluster_admin : role.arn],
+  )
+
   name_eks_cluster                                       = "eks-${var.eks_cluster_name}-${local.aws_region}"
   name_iam_policy_eks_addon_cert_manager                 = "eks-${var.eks_cluster_name}-${local.aws_region}-addon-cert-manager"
   name_iam_role_eks_addon_cert_manager                   = "eks-${var.eks_cluster_name}-${local.aws_region}-addon-cert-manager"
