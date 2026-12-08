@@ -3,7 +3,7 @@ include "root" {
   expose = true
 }
 
-include "component" {
+include "unit" {
   path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/region_defaults.hcl"
 }
 
