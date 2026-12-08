@@ -18,5 +18,6 @@ locals {
     }
   }
 
+  name_admin_role          = "role-switch-admin"
   name_oidc_role_to_assume = get_env("TG_VAR_OIDC_ROLE_TO_ASSUME")
 }
