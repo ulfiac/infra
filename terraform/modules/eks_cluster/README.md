@@ -86,6 +86,7 @@ No modules.
 | [aws_iam_policy_document.eks_addon_vpc_cni_assume_role_policy](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.eks_cluster_assume_role_policy](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.eks_node_group_assume_role_policy](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_role.cluster_admin](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/iam_role) | data source |
 | [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/region) | data source |
 | [aws_ssm_parameter.bottlerocket_arm_64_image_version](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/ssm_parameter) | data source |
 | [aws_ssm_parameter.bottlerocket_x86_64_image_version](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/ssm_parameter) | data source |
@@ -95,6 +96,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | cluster\_admin\_role\_arns | The ARNs of the IAM roles that should have cluster admin privileges | `set(string)` | n/a | yes |
+| cluster\_admin\_role\_names | The names of the IAM roles that should have cluster admin privileges | `set(string)` | n/a | yes |
 | eks\_cluster\_name | The name of the EKS cluster | `string` | n/a | yes |
 | eks\_runner\_security\_group\_id | The security group ID for the EKS runner | `string` | n/a | yes |
 | private\_subnet\_ids | The IDs of the private subnets for the EKS cluster | `set(string)` | n/a | yes |
