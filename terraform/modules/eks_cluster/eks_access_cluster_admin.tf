@@ -1,5 +1,5 @@
 resource "aws_eks_access_entry" "admin" {
-  for_each      = var.cluster_admin_role_arns
+  for_each      = local.iam_role_arns_cluster_admin
   cluster_name  = aws_eks_cluster.eks.name
   principal_arn = each.value
   type          = "STANDARD"

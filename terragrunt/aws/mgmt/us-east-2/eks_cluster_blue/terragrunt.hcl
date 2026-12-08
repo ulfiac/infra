@@ -34,6 +34,9 @@ dependency "user" {
 }
 
 inputs = {
+  cluster_admin_role_names = [
+    include.root.locals.merged_vars.name_oidc_role_to_assume,
+  ]
   cluster_admin_role_arns = [
     dependency.user.outputs.admin_role_arn,
     dependency.eks_runner.outputs.service_role_arn,
