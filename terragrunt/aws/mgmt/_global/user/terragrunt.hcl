@@ -1,5 +1,6 @@
 include "root" {
-  path = find_in_parent_folders("root.hcl")
+  path   = find_in_parent_folders("root.hcl")
+  expose = true
 }
 
 include "component" {
@@ -8,4 +9,8 @@ include "component" {
 
 dependencies {
   paths = ["../account_password_policy"]
+}
+
+inputs = {
+  role_name_roleswitch_admin = include.root.locals.merged_vars.name_admin_role
 }
