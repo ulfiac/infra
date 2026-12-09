@@ -7,10 +7,12 @@ resource "aws_codebuild_project" "eks_runner" {
   }
 
   environment {
-    compute_type = "BUILD_GENERAL1_MEDIUM" # 8 GiB memory / 4 vCPUs / 128 GB disk space
-    host_kernel  = "LINUX_KERNEL_6"        # kernel-6, Amazon Linux 2023
-    image        = var.image
-    type         = "ARM_CONTAINER"
+    compute_type    = "BUILD_GENERAL1_MEDIUM" # 8 GiB memory / 4 vCPUs / 128 GB disk space
+    host_kernel     = "LINUX_KERNEL_6"        # kernel-6, Amazon Linux 2023
+    image           = "aws/codebuild/amazonlinux-aarch64-standard:4.0-26.10.30"
+    privileged_mode = true
+    type            = "ARM_CONTAINER"
+
 
     environment_variable {
       name  = "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT"
