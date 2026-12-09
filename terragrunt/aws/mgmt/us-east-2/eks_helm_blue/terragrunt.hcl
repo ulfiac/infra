@@ -8,7 +8,7 @@ include "unit" {
 }
 
 dependency "eks_cluster" {
-  config_path = "../../../../aws/mgmt/us-east-2/eks_cluster_blue"
+  config_path = "../eks_cluster_blue"
   mock_outputs = {
     eks_cluster_name = "eks-placeholder"
   }
