@@ -99,7 +99,7 @@ jobs:
     environment: ${{ inputs.github_environment }}
     env:
       TG_ALL: "true"
-      TG_FILTER: "!eks_helm,${{ inputs.terragrunt_filter }}"
+      TG_FILTER: "!eks_helm_*,${{ inputs.terragrunt_filter }}"
       TG_NON_INTERACTIVE: "true"
       TG_PARALLELISM: ${{ inputs.terragrunt_parallelism == true && 10 || 1 }}
       TG_STRICT_MODE: ${{ inputs.terragrunt_strict_mode }}
