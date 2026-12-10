@@ -1,5 +1,5 @@
 variable "image" {
-  default     = "ghcr.io/ulfiac/terra-runner:1.2.3@sha256:b72788ad9431550816a5771c81920078bb75b065ebcaab384785f4944feee3cc"
+  default     = "ghcr.io/ulfiac/terra-runner:1.2.3@sha256:a7a7f1b60fcb540aa146ad11515126e4abd36aff50ed33bb2d7f1e6094c2c77f"
   description = "The Docker image used by the CodeBuild runner"
   type        = string
 }
