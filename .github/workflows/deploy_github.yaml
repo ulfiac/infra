@@ -67,6 +67,7 @@ jobs:
       aws_region: us-east-2
       dump_github_context: ${{ inputs.dump_github_context }}
       github_environment: github
+      runner: github
       terragrunt_action: ${{ needs.set-plan-action.outputs.plan_action }}
       terragrunt_filter: ${{ inputs.github_repo == 'all' && './**' || format('./{0}', inputs.github_repo) }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
@@ -92,6 +93,7 @@ jobs:
       aws_region: us-east-2
       dump_github_context: ${{ inputs.dump_github_context }}
       github_environment: github
+      runner: github
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.github_repo == 'all' && './**' || format('./{0}', inputs.github_repo) }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
