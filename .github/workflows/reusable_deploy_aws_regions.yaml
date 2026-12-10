@@ -11,6 +11,10 @@ on:
         default: false
         required: false
         type: boolean
+      runner:
+        default: github
+        required: false
+        type: string
       terragrunt_action:
         required: true
         type: string
@@ -44,6 +48,13 @@ on:
         default: false
         required: false
         type: boolean
+      runner:
+        default: github
+        options:
+          - codebuild
+          - github
+        required: false
+        type: choice
       terragrunt_action:
         default: plan
         options:
@@ -136,6 +147,7 @@ jobs:
       aws_region: ${{ matrix.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
       github_environment: ${{ needs.setup-matrix.outputs.provider }}_${{ needs.setup-matrix.outputs.account }}
+      runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter == 'all' && './**' || inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}

@@ -14,6 +14,10 @@ on:
       github_environment:
         required: true
         type: string
+      runner:
+        default: github
+        required: false
+        type: string
       terragrunt_action:
         required: true
         type: string
@@ -48,6 +52,13 @@ on:
           - aws_mgmt
           - github
         required: true
+        type: choice
+      runner:
+        default: github
+        options:
+          - codebuild
+          - github
+        required: false
         type: choice
       terragrunt_action:
         default: plan
@@ -87,7 +98,7 @@ permissions:
 jobs:
   reusable-tg-action:
     name: "${{ inputs.terragrunt_action }}  ${{ inputs.working_dir }}"
-    runs-on: ubuntu-26.04-arm
+    runs-on: ${{ inputs.runner == 'github' && 'ubuntu-26.04-arm' || format('codebuild-eks-runner-{0}-{1}-{2}', inputs.aws_region, github.run_id, github.run_attempt) }}
     container: ghcr.io/ulfiac/terra-runner:1.2.3@sha256:a7a7f1b60fcb540aa146ad11515126e4abd36aff50ed33bb2d7f1e6094c2c77f
     concurrency:
        group: tg-${{ inputs.working_dir }}
@@ -99,7 +110,7 @@ jobs:
     environment: ${{ inputs.github_environment }}
     env:
       TG_ALL: "true"
-      TG_FILTER: "!eks_helm_*,${{ inputs.terragrunt_filter }}"
+      TG_FILTER: ${{ inputs.runner == 'github' && format('!eks_helm_*,{0}', inputs.terragrunt_filter) || 'eks_helm_*' }}
       TG_NON_INTERACTIVE: "true"
       TG_PARALLELISM: ${{ inputs.terragrunt_parallelism == true && 10 || 1 }}
       TG_STRICT_MODE: ${{ inputs.terragrunt_strict_mode }}

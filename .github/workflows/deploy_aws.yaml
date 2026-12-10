@@ -21,6 +21,13 @@ on:
           - us-east-2
         required: true
         type: choice
+      runner:
+        default: github
+        options:
+          - codebuild
+          - github
+        required: false
+        type: choice
       terragrunt_filter:
         default: all
         required: true
@@ -86,6 +93,7 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
+      runner: ${{ inputs.runner }}
       terragrunt_action: ${{ needs.set-plan-action.outputs.plan_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
@@ -112,6 +120,7 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
+      runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
