@@ -98,6 +98,7 @@ jobs:
       - id: set-regions
         env:
           AWS_REGION_INPUT: ${{ inputs.aws_region }}
+          RUNNER_INPUT: ${{ inputs.runner }}
           TERRAGRUNT_ACTION_INPUT: ${{ inputs.terragrunt_action }}
           WORKING_DIR: ${{ inputs.working_dir }}
         run: |
@@ -120,6 +121,15 @@ jobs:
             regions="$(printf '%s\n' "$AWS_REGION_INPUT" | to_json_array)"
           fi
 
+          # the codebuild runner only deploys regions that contain an eks_helm_* unit
+          if [ "$RUNNER_INPUT" = "codebuild" ]; then
+            regions="$(jq -r '.[]' <<< "$regions" | while IFS= read -r region; do
+              if compgen -G "$find_dir/$region/eks_helm_*/" > /dev/null; then
+                printf '%s\n' "$region"
+              fi
+            done | to_json_array)"
+          fi
+
           # the matrix runs one region at a time, in this order:
           # _global is applied before the regions and destroyed after them
           if [[ "$TERRAGRUNT_ACTION_INPUT" == *destroy ]]; then
@@ -137,6 +147,7 @@ jobs:
   deploy-aws-regions:
     name: ${{ matrix.aws_region }}
     needs: setup-matrix
+    if: needs.setup-matrix.outputs.regions != '[]'
     strategy:
       fail-fast: true
       matrix:
