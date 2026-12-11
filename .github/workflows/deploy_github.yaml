@@ -61,7 +61,7 @@ jobs:
           esac
 
   plan:
-    uses: ./.github/workflows/reusable_tg_action_github_runner.yaml
+    uses: ./.github/workflows/reusable_tg_action.yaml
     needs: set-plan-action
     with:
       aws_region: us-east-2
@@ -86,7 +86,7 @@ jobs:
         run: echo 'Approval provided. Job will continue.'
 
   apply:
-    uses: ./.github/workflows/reusable_tg_action_github_runner.yaml
+    uses: ./.github/workflows/reusable_tg_action.yaml
     if: ${{ inputs.terragrunt_action == 'apply' || inputs.terragrunt_action == 'destroy' }}
     needs: get-approval
     with:
