@@ -1,5 +1,5 @@
 name: reusable deploy aws accounts
-run-name: "${{ inputs.terragrunt_action }}: ${{ inputs.working_dir }}/${{ inputs.aws_account }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
+run-name: "${{ inputs.terragrunt_action }}: ${{ inputs.provider }}/${{ inputs.aws_account }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
 
 on:
   workflow_call:
@@ -14,6 +14,9 @@ on:
         default: false
         required: false
         type: boolean
+      provider:
+        required: true
+        type: string
       runner:
         default: github
         required: false
@@ -32,9 +35,6 @@ on:
         default: true
         required: false
         type: boolean
-      working_dir:
-        required: true
-        type: string
   workflow_dispatch:
     inputs:
       aws_account:
@@ -58,6 +58,12 @@ on:
         default: false
         required: false
         type: boolean
+      provider:
+        default: aws
+        options:
+          - aws
+        required: true
+        type: choice
       runner:
         default: github
         options:
@@ -86,10 +92,6 @@ on:
         default: true
         required: false
         type: boolean
-      working_dir:
-        default: "aws"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -106,11 +108,11 @@ jobs:
       - id: set-accounts
         env:
           AWS_ACCOUNT_INPUT: ${{ inputs.aws_account }}
-          WORKING_DIR: ${{ inputs.working_dir }}
+          PROVIDER: ${{ inputs.provider }}
         run: |
           set -euo pipefail
 
-          find_dir="./terragrunt/$WORKING_DIR"
+          find_dir="./terragrunt/$PROVIDER"
 
           # one name per line in, JSON array out
           to_json_array() { jq -Rnc '[inputs]'; }
@@ -132,12 +134,13 @@ jobs:
         aws_account: ${{ fromJson(needs.setup-matrix.outputs.accounts) }}
     uses: ./.github/workflows/reusable_deploy_aws_regions.yaml
     with:
+      aws_account: ${{ matrix.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
+      provider: ${{ inputs.provider }}
       runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
-      working_dir: ${{ inputs.working_dir }}/${{ matrix.aws_account }}
     secrets: inherit
