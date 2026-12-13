@@ -17,6 +17,10 @@ on:
       provider:
         required: true
         type: string
+      region_parallelism:
+        default: true
+        required: false
+        type: boolean
       runner:
         default: github
         required: false
@@ -64,6 +68,10 @@ on:
           - aws
         required: true
         type: choice
+      region_parallelism:
+        default: true
+        required: false
+        type: boolean
       runner:
         default: github
         options:
@@ -138,6 +146,7 @@ jobs:
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
       provider: ${{ inputs.provider }}
+      region_parallelism: ${{ inputs.region_parallelism }}
       runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}

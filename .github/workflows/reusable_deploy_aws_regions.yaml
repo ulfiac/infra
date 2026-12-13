@@ -17,6 +17,10 @@ on:
       provider:
         required: true
         type: string
+      region_parallelism:
+        default: true
+        required: false
+        type: boolean
       runner:
         default: github
         required: false
@@ -63,6 +67,10 @@ on:
           - aws
         required: true
         type: choice
+      region_parallelism:
+        default: true
+        required: false
+        type: boolean
       runner:
         default: github
         options:
@@ -152,7 +160,7 @@ jobs:
       fail-fast: true
       matrix:
         aws_region: ${{ fromJson(needs.setup-matrix.outputs.regions) }}
-      max-parallel: 1
+      max-parallel: ${{ inputs.region_parallelism == true && 10 || 1 }}
     uses: ./.github/workflows/reusable_tg_action.yaml
     with:
       aws_region: ${{ matrix.aws_region }}
