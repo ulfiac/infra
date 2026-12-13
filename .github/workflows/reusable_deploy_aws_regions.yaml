@@ -99,7 +99,7 @@ permissions:
 jobs:
   setup-matrix:
     name: "setup region matrix"
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-26.04-arm
     outputs:
       regions: ${{ steps.set-regions.outputs.regions }}
     steps:
