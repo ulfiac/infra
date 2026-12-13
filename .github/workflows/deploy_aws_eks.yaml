@@ -49,10 +49,11 @@ jobs:
     with:
       aws_account: all
       aws_region: all
+      provider: aws
       runner: github
       terragrunt_action: plan
       terragrunt_filter: ${{ needs.setup_filter.outputs.filter }}
-      working_dir: aws
+
     secrets: inherit
 
   get-approval:
@@ -73,8 +74,8 @@ jobs:
     with:
       aws_account: all
       aws_region: all
+      provider: aws
       runner: github
       terragrunt_action: apply
       terragrunt_filter: ${{ needs.setup_filter.outputs.filter }}
-      working_dir: aws
     secrets: inherit

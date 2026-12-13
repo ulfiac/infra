@@ -93,12 +93,12 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
+      provider: aws
       runner: ${{ inputs.runner }}
       terragrunt_action: ${{ needs.set-plan-action.outputs.plan_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
-      working_dir: aws
     secrets: inherit
 
   get-approval:
@@ -120,10 +120,10 @@ jobs:
       aws_account: ${{ inputs.aws_account }}
       aws_region: ${{ inputs.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
+      provider: aws
       runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
-      working_dir: aws
     secrets: inherit

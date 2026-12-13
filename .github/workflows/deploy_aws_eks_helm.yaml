@@ -15,10 +15,10 @@ jobs:
     with:
       aws_account: all
       aws_region: all
+      provider: aws
       runner: codebuild
       terragrunt_action: plan
       terragrunt_filter: eks_helm_*
-      working_dir: aws
     secrets: inherit
 
   get-approval:
@@ -38,8 +38,8 @@ jobs:
     with:
       aws_account: all
       aws_region: all
+      provider: aws
       runner: codebuild
       terragrunt_action: apply
       terragrunt_filter: eks_helm_*
-      working_dir: aws
     secrets: inherit

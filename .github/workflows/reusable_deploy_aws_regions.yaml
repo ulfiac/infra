@@ -1,9 +1,12 @@
 name: reusable deploy aws regions
-run-name: "${{ inputs.terragrunt_action }}: ${{ inputs.working_dir }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
+run-name: "${{ inputs.terragrunt_action }}: ${{ inputs.aws_account }}/${{ inputs.aws_region }}, ${{ inputs.terragrunt_filter }}"
 
 on:
   workflow_call:
     inputs:
+      aws_account:
+        required: true
+        type: string
       aws_region:
         required: true
         type: string
@@ -11,6 +14,9 @@ on:
         default: false
         required: false
         type: boolean
+      provider:
+        required: true
+        type: string
       runner:
         default: github
         required: false
@@ -29,11 +35,14 @@ on:
         default: true
         required: false
         type: boolean
-      working_dir:
-        required: true
-        type: string
   workflow_dispatch:
     inputs:
+      aws_account:
+        default: mgmt
+        options:
+          - mgmt
+        required: true
+        type: choice
       aws_region:
         default: all
         options:
@@ -48,6 +57,12 @@ on:
         default: false
         required: false
         type: boolean
+      provider:
+        default: aws
+        options:
+          - aws
+        required: true
+        type: choice
       runner:
         default: github
         options:
@@ -76,10 +91,6 @@ on:
         default: true
         required: false
         type: boolean
-      working_dir:
-        default: "aws/mgmt"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -90,39 +101,32 @@ jobs:
     name: "setup region matrix"
     runs-on: ubuntu-26.04
     outputs:
-      account: ${{ steps.set-regions.outputs.account }}
-      provider: ${{ steps.set-regions.outputs.provider }}
       regions: ${{ steps.set-regions.outputs.regions }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: set-regions
         env:
-          AWS_REGION_INPUT: ${{ inputs.aws_region }}
-          RUNNER_INPUT: ${{ inputs.runner }}
-          TERRAGRUNT_ACTION_INPUT: ${{ inputs.terragrunt_action }}
-          WORKING_DIR: ${{ inputs.working_dir }}
+          AWS_ACCOUNT: ${{ inputs.aws_account }}
+          AWS_REGION: ${{ inputs.aws_region }}
+          PROVIDER: ${{ inputs.provider }}
+          RUNNER: ${{ inputs.runner }}
+          TERRAGRUNT_ACTION: ${{ inputs.terragrunt_action }}
         run: |
           set -euo pipefail
 
-          working_dir="${WORKING_DIR#./}"  # remove leading ./ if any
-          working_dir="${working_dir%/}"   # remove trailing slash if any
-
-          find_dir="./terragrunt/$working_dir"
-
-          account="${working_dir#*/}"      # extract the account from the working directory (second segment)
-          provider="${working_dir%%/*}"    # extract the provider from the working directory (first segment)
+          find_dir="./terragrunt/$PROVIDER/$AWS_ACCOUNT"
 
           # one name per line in, JSON array out
           to_json_array() { jq -Rnc '[inputs]'; }
 
-          if [ "$AWS_REGION_INPUT" = "all" ]; then
+          if [ "$AWS_REGION" = "all" ]; then
             regions="$(find "$find_dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | to_json_array)"
           else
-            regions="$(printf '%s\n' "$AWS_REGION_INPUT" | to_json_array)"
+            regions="$(printf '%s\n' "$AWS_REGION" | to_json_array)"
           fi
 
           # the codebuild runner only deploys regions that contain an eks_helm_* unit
-          if [ "$RUNNER_INPUT" = "codebuild" ]; then
+          if [ "$RUNNER" = "codebuild" ]; then
             regions="$(jq -r '.[]' <<< "$regions" | while IFS= read -r region; do
               if compgen -G "$find_dir/$region/eks_helm_*/" > /dev/null; then
                 printf '%s\n' "$region"
@@ -132,17 +136,13 @@ jobs:
 
           # the matrix runs one region at a time, in this order:
           # _global is applied before the regions and destroyed after them
-          if [[ "$TERRAGRUNT_ACTION_INPUT" == *destroy ]]; then
+          if [[ "$TERRAGRUNT_ACTION" == *destroy ]]; then
             regions="$(jq -c 'sort_by(. == "_global")' <<< "$regions")"   # _global last
           else
             regions="$(jq -c 'sort_by(. != "_global")' <<< "$regions")"   # _global first
           fi
 
-          {
-            echo "account=$account"
-            echo "provider=$provider"
-            echo "regions=$regions"
-          } >> "$GITHUB_OUTPUT"
+          echo "regions=$regions" >> "$GITHUB_OUTPUT"
 
   deploy-aws-regions:
     name: ${{ matrix.aws_region }}
@@ -157,11 +157,11 @@ jobs:
     with:
       aws_region: ${{ matrix.aws_region }}
       dump_github_context: ${{ inputs.dump_github_context }}
-      github_environment: ${{ needs.setup-matrix.outputs.provider }}_${{ needs.setup-matrix.outputs.account }}
+      github_environment: ${{ inputs.provider }}_${{ inputs.aws_account }}
       runner: ${{ inputs.runner }}
       terragrunt_action: ${{ inputs.terragrunt_action }}
       terragrunt_filter: ${{ inputs.terragrunt_filter == 'all' && './**' || inputs.terragrunt_filter }}
       terragrunt_parallelism: ${{ inputs.terragrunt_parallelism }}
       terragrunt_strict_mode: ${{ inputs.terragrunt_strict_mode }}
-      working_dir: "${{ inputs.working_dir }}/${{ matrix.aws_region }}"
+      working_dir: "${{ inputs.provider }}/${{ inputs.aws_account }}/${{ matrix.aws_region }}"
     secrets: inherit
