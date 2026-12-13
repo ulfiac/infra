@@ -58,8 +58,7 @@
       "groupName": "containers packages",
       "groupSingleUpdates": true,
       "matchPackageNames": [
-        "ghcr.io/ulfiac/terra-runner",
-        "ghcr.io/ulfiac/terragrunt-runner"
+        "ghcr.io/ulfiac/terra-runner"
       ]
     }
   ],
