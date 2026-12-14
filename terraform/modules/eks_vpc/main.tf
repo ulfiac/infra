@@ -59,11 +59,12 @@ module "vpc_flow_log" {
   source  = "terraform-aws-modules/vpc/aws//modules/flow-log"
   version = "6.9.0"
 
-  name                 = local.name_vpc_flow_log
-  vpc_id               = module.vpc.vpc_id
-  log_destination_type = "s3"
-
-  log_destination = "${var.log_bucket_arn}/vpcflow"
+  name                     = local.name_vpc_flow_log
+  log_destination          = "${var.log_bucket_arn}/vpcflow"
+  log_destination_type     = "s3"
+  max_aggregation_interval = 600   # must be either 60 or 600
+  traffic_type             = "ALL" # must be either ACCEPT, REJECT or ALL
+  vpc_id                   = module.vpc.vpc_id
 
   destination_options = {
     file_format                = "parquet"
