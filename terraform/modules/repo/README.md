@@ -5,7 +5,7 @@
 
 | Name | Version |
 |------|---------|
-| terraform | 1.17.2 |
+| terraform | 1.17.3 |
 | github | 6.13.0 |
 
 ## Providers

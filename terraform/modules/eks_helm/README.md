@@ -7,8 +7,8 @@ Terraform module to create applications in kubernetes using helm.
 
 | Name | Version |
 |------|---------|
-| terraform | 1.17.2 |
-| aws | 6.74.0 |
+| terraform | 1.17.3 |
+| aws | 6.75.0 |
 | helm | 3.3.0 |
 
 ## Providers
