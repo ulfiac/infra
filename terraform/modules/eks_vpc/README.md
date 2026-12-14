@@ -7,14 +7,14 @@ Terraform module to create a VPC for use by EKS.
 
 | Name | Version |
 |------|---------|
-| terraform | 1.17.2 |
-| aws | 6.74.0 |
+| terraform | 1.17.3 |
+| aws | 6.75.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| aws | 6.74.0 |
+| aws | 6.75.0 |
 
 ## Modules
 
@@ -27,8 +27,8 @@ Terraform module to create a VPC for use by EKS.
 
 | Name | Type |
 |------|------|
-| [aws_availability_zones.available](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/availability_zones) | data source |
-| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/6.74.0/docs/data-sources/region) | data source |
+| [aws_availability_zones.available](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/availability_zones) | data source |
+| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/region) | data source |
 
 ## Inputs
 
