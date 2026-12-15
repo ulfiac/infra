@@ -54,7 +54,6 @@ No modules.
 | [aws_iam_role_policy_attachment.cert_manager_policy_to_eks_addon_cert_manager](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachment) | resource |
 | [aws_iam_role_policy_attachment.cloudwatch_agent_server_policy_to_eks_addon_cloudwatch_observability_agent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachment) | resource |
 | [aws_iam_role_policy_attachment.eks_cluster_policy_to_eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachment) | resource |
-| [aws_security_group.https_from_eks_runner](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/security_group) | resource |
 | [aws_vpc_security_group_ingress_rule.https_from_eks_runner](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_eks_addon_version.cert_manager_default](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/eks_addon_version) | data source |
 | [aws_eks_addon_version.cert_manager_latest](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/eks_addon_version) | data source |
@@ -102,7 +101,6 @@ No modules.
 | private\_subnet\_ids | The IDs of the private subnets for the EKS cluster | `set(string)` | n/a | yes |
 | verbose | Enable verbose output | `bool` | `false` | no |
 | versions | The versions of various EKS components | `map(string)` | `{}` | no |
-| vpc\_id | The ID of the VPC for the EKS cluster | `string` | n/a | yes |
 
 ## Outputs
 
