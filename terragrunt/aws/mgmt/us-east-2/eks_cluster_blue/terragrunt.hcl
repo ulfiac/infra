@@ -20,7 +20,6 @@ dependency "eks_vpc" {
   config_path = "../eks_vpc"
   mock_outputs = {
     private_subnet_ids = ["subnet-01234567890abcdef", "subnet-abcdef01234567890"]
-    vpc_id             = "vpc-01234567890abcdef"
   }
   mock_outputs_allowed_terraform_commands = ["validate", "plan", "show", "destroy"]
 }
@@ -36,5 +35,4 @@ inputs = {
   eks_cluster_name             = "blue"
   eks_runner_security_group_id = dependency.eks_runner.outputs.security_group_id
   private_subnet_ids           = dependency.eks_vpc.outputs.private_subnet_ids
-  vpc_id                       = dependency.eks_vpc.outputs.vpc_id
 }

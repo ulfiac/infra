@@ -68,13 +68,3 @@ variable "versions" {
     error_message = "If versions[\"eks_cluster\"] is pinned, it must be in the form \"1.NN\" and be 1.28 or newer."
   }
 }
-
-variable "vpc_id" {
-  description = "The ID of the VPC for the EKS cluster"
-  type        = string
-
-  validation {
-    condition     = can(regex("^vpc-([0-9a-f]{8}|[0-9a-f]{17})$", var.vpc_id))
-    error_message = "The VPC ID must start with 'vpc-' followed by 8 or 17 lowercase hexadecimal characters."
-  }
-}
