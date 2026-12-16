@@ -3,11 +3,15 @@ include "root" {
   expose = true
 }
 
+include "provider_helm" {
+  path = "${dirname(find_in_parent_folders("root.hcl"))}/_providers/helm.hcl"
+}
+
 include "unit" {
   path = "${dirname(find_in_parent_folders("root.hcl"))}/_units/eks_helm.hcl"
 }
 
-dependency "eks_cluster" {
+dependency "eks_cluster_blue" {
   config_path = "../eks_cluster_blue"
   mock_outputs = {
     eks_cluster_name = "eks-placeholder"
@@ -16,5 +20,5 @@ dependency "eks_cluster" {
 }
 
 inputs = {
-  eks_cluster_name = dependency.eks_cluster.outputs.eks_cluster_name
+  eks_cluster_name = dependency.eks_cluster_blue.outputs.eks_cluster_name
 }
