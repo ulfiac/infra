@@ -99,24 +99,15 @@ No modules.
 | eks\_cluster\_name | The name of the EKS cluster | `string` | n/a | yes |
 | eks\_runner\_security\_group\_id | The security group ID for the EKS runner | `string` | n/a | yes |
 | private\_subnet\_ids | The IDs of the private subnets for the EKS cluster | `set(string)` | n/a | yes |
-| verbose | Enable verbose output | `bool` | `false` | no |
+| verbose\_output | Enable verbose output | `bool` | `false` | no |
 | versions | The versions of various EKS components | `map(string)` | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| eks\_addon\_cert\_manager\_version | The version object for the EKS addon cert manager (both default and latest) |
-| eks\_addon\_cloudwatch\_observability\_agent\_version | The version object for the EKS addon cloudwatch observability agent (both default and latest) |
-| eks\_addon\_coredns\_version | The version object for the EKS addon coredns (both default and latest) |
-| eks\_addon\_ebs\_csi\_driver\_version | The version object for the EKS addon ebs csi driver (both default and latest) |
-| eks\_addon\_kube\_proxy\_version | The version object for the EKS addon kube proxy (both default and latest) |
-| eks\_addon\_node\_monitoring\_agent\_version | The version object for the EKS addon node monitoring agent (both default and latest) |
-| eks\_addon\_pod\_identity\_version | The version object for the EKS addon pod identity (both default and latest) |
-| eks\_addon\_vpc\_cni\_version | The version object for the EKS addon vpc cni (both default and latest) |
 | eks\_cluster | The EKS cluster object |
 | eks\_cluster\_name | The name of the EKS cluster |
-| eks\_cluster\_version\_default | The EKS cluster default version object |
 | versions | The version information for the EKS cluster and addons |
 <!-- END_TF_DOCS -->
 
