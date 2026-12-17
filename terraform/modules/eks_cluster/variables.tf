@@ -47,7 +47,7 @@ variable "private_subnet_ids" {
   }
 }
 
-variable "verbose" {
+variable "verbose_output" {
   default     = false
   description = "Enable verbose output"
   type        = bool
