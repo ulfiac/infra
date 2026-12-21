@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   terraform-docs:
-    uses: ulfiac/commons/.github/workflows/reusable_terraform_docs.yaml@988b13b43b2eb9c1b8595fd1940828cf9f235aaa # v1.0.85
+    uses: ulfiac/commons/.github/workflows/reusable_terraform_docs.yaml@0872c79ba64530e1e63784773036f4e093991d9e # v1.0.86
     secrets:
       APP_CLIENT_ID: ${{ secrets.TERRAFORM_DOCS_BOT_APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.TERRAFORM_DOCS_BOT_APP_PRIVATE_KEY }}
