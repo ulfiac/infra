@@ -12,5 +12,5 @@ dependencies {
 }
 
 inputs = {
-  role_name_roleswitch_admin = include.root.locals.merged_vars.name_admin_role
+  role_name_console_admin = include.root.locals.merged_vars.name_admin_role
 }
