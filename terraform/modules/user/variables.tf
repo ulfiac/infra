@@ -22,16 +22,16 @@ variable "role_max_session_duration" {
   default     = 43200 # 12 hours
 }
 
-variable "role_name_roleswitch_admin" {
-  description = "The name of the role for admin role switching."
+variable "role_name_admin" {
+  description = "The name of the role for console admin role switching."
   type        = string
-  default     = "role-switch-admin"
+  default     = "console-admin"
 }
 
-variable "role_name_roleswitch_poweruser" {
-  description = "The name of the role for power user role switching."
+variable "role_name_poweruser" {
+  description = "The name of the role for console power user role switching."
   type        = string
-  default     = "role-switch-poweruser"
+  default     = "console-poweruser"
 }
 
 variable "user_name" {

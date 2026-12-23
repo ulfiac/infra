@@ -16,7 +16,7 @@ data "aws_iam_policy_document" "assume_role_admin" {
 }
 
 resource "aws_iam_role" "admin" {
-  name                 = var.role_name_roleswitch_admin
+  name                 = var.role_name_admin
   assume_role_policy   = data.aws_iam_policy_document.assume_role_admin.json
   max_session_duration = var.role_max_session_duration
 }

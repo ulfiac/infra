@@ -16,7 +16,7 @@ data "aws_iam_policy_document" "assume_role_power_user" {
 }
 
 resource "aws_iam_role" "power_user" {
-  name                 = var.role_name_roleswitch_poweruser
+  name                 = var.role_name_poweruser
   assume_role_policy   = data.aws_iam_policy_document.assume_role_power_user.json
   max_session_duration = var.role_max_session_duration
 }
