@@ -64,8 +64,8 @@ No modules.
 | default\_group\_policy\_name\_enforce\_mfa | The name of the default group policy to enforce MFA. | `string` | `"enforce-mfa"` | no |
 | default\_group\_policy\_name\_roleswitch | The name of the default group policy for role switching. | `string` | `"role-switch"` | no |
 | role\_max\_session\_duration | The roles' maximum session duration in seconds. | `number` | `43200` | no |
-| role\_name\_roleswitch\_admin | The name of the role for admin role switching. | `string` | `"role-switch-admin"` | no |
-| role\_name\_roleswitch\_poweruser | The name of the role for power user role switching. | `string` | `"role-switch-poweruser"` | no |
+| role\_name\_admin | The name of the role for console admin role switching. | `string` | `"console-admin"` | no |
+| role\_name\_poweruser | The name of the role for console power user role switching. | `string` | `"console-poweruser"` | no |
 | user\_name | The name of the user to be created. | `string` | `"actual"` | no |
 | user\_password\_length | The length of the user's password. | `number` | `42` | no |
 | user\_password\_reset\_required | Whether the user is required to reset their password on first login. | `bool` | `true` | no |
