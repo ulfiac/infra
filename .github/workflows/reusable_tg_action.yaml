@@ -51,6 +51,7 @@ on:
         options:
           - aws_mgmt
           - github
+          - grafana
         required: true
         type: choice
       runner:
@@ -115,7 +116,6 @@ jobs:
       TG_PARALLELISM: ${{ inputs.terragrunt_parallelism == true && 10 || 1 }}
       TG_STRICT_MODE: ${{ inputs.terragrunt_strict_mode }}
       TG_SUMMARY_PER_UNIT: "true"
-      TG_VAR_AWS_ACCOUNT_EMAIL: ${{ secrets.AWS_ACCOUNT_EMAIL }}
       TG_VAR_AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
       TG_VAR_OIDC_ROLE_TO_ASSUME: ${{ secrets.OIDC_ROLE_TO_ASSUME }}
     steps:
@@ -125,9 +125,34 @@ jobs:
       - run: terraform --version
       - run: terragrunt --version
 
-      - name: set github token
+      - name: set aws environment vars
+        if: ${{ startsWith(inputs.github_environment, 'aws_') }}
+        env:
+          AWS_ACCOUNT_EMAIL: ${{ secrets.AWS_ACCOUNT_EMAIL }}
+        run: |
+          echo "TG_VAR_AWS_ACCOUNT_EMAIL=${AWS_ACCOUNT_EMAIL}" >> "$GITHUB_ENV"
+
+      - name: set github environment vars
         if: ${{ inputs.github_environment == 'github' }}
-        run: echo "GITHUB_TOKEN=${{ secrets.PAT_GITHUB_INFRA }}" >> "$GITHUB_ENV"
+        env:
+          PAT_GITHUB_INFRA: ${{ secrets.PAT_GITHUB_INFRA }}
+        run: |
+          echo "GITHUB_TOKEN=${PAT_GITHUB_INFRA}" >> "$GITHUB_ENV"
+
+      - name: set grafana environment vars
+        if: ${{ inputs.github_environment == 'grafana' }}
+        env:
+          GRAFANA_ONCALL_TOKEN: ${{ secrets.GRAFANA_ONCALL_TOKEN }}
+          GRAFANA_SERVICE_ACCOUNT_TOKEN: ${{ secrets.GRAFANA_SERVICE_ACCOUNT_TOKEN }}
+          GRAFANA_URL: ${{ secrets.GRAFANA_URL }}
+          GRAFANA_USERNAME: ${{ secrets.GRAFANA_USERNAME }}
+        run: |
+          {
+            echo "TG_VAR_GRAFANA_SERVICE_ACCOUNT_TOKEN=${GRAFANA_SERVICE_ACCOUNT_TOKEN}"
+            echo "TG_VAR_GRAFANA_ONCALL_TOKEN=${GRAFANA_ONCALL_TOKEN}"
+            echo "TG_VAR_GRAFANA_URL=${GRAFANA_URL}"
+            echo "TG_VAR_GRAFANA_USERNAME=${GRAFANA_USERNAME}"
+          } >> "$GITHUB_ENV"
 
       - name: configure aws credentials with oidc
         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
