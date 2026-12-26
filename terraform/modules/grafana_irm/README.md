@@ -25,7 +25,10 @@ No modules.
 | [grafana_oncall_escalation.notify_me](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_escalation) | resource |
 | [grafana_oncall_escalation_chain.sns_alerts](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_escalation_chain) | resource |
 | [grafana_oncall_integration.aws_sns](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_integration) | resource |
+| [grafana_oncall_user_notification_rule.email](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_user_notification_rule) | resource |
+| [grafana_oncall_user_notification_rule.email_important](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_user_notification_rule) | resource |
 | [grafana_oncall_user_notification_rule.ios_push](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_user_notification_rule) | resource |
+| [grafana_oncall_user_notification_rule.ios_push_important](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/resources/oncall_user_notification_rule) | resource |
 | [grafana_oncall_user.user](https://registry.terraform.io/providers/grafana/grafana/5.3.0/docs/data-sources/oncall_user) | data source |
 
 ## Inputs
