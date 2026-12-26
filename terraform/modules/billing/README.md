@@ -29,6 +29,7 @@ No modules.
 |------|------|
 | [aws_budgets_budget.monthly_budget](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/budgets_budget) | resource |
 | [aws_sns_topic.monthly_budget](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/sns_topic) | resource |
+| [aws_sns_topic_subscription.grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/sns_topic_subscription) | resource |
 | [aws_sns_topic_subscription.monthly_budget](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/sns_topic_subscription) | resource |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/caller_identity) | data source |
 | [aws_iam_policy_document.sns_topic_policy](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
@@ -39,6 +40,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | aws\_account\_email | The email address for SNS billing notifications. | `string` | n/a | yes |
+| grafana\_sns\_integration\_endpoint | The Grafana integration endpoint for AWS SNS. | `string` | n/a | yes |
 
 ## Outputs
 
