@@ -129,8 +129,12 @@ jobs:
         if: ${{ startsWith(inputs.github_environment, 'aws_') }}
         env:
           AWS_ACCOUNT_EMAIL: ${{ secrets.AWS_ACCOUNT_EMAIL }}
+          GRAFANA_SNS_INTEGRATION_ENDPOINT: ${{ secrets.GRAFANA_SNS_INTEGRATION_ENDPOINT }}
         run: |
-          echo "TG_VAR_AWS_ACCOUNT_EMAIL=${AWS_ACCOUNT_EMAIL}" >> "$GITHUB_ENV"
+          {
+            echo "TG_VAR_AWS_ACCOUNT_EMAIL=${AWS_ACCOUNT_EMAIL}"
+            echo "TG_VAR_GRAFANA_SNS_INTEGRATION_ENDPOINT=${GRAFANA_SNS_INTEGRATION_ENDPOINT}"
+          } >> "$GITHUB_ENV"
 
       - name: set github environment vars
         if: ${{ inputs.github_environment == 'github' }}
