@@ -20,6 +20,12 @@ resource "aws_sns_topic_subscription" "monthly_budget" {
   endpoint  = var.aws_account_email
 }
 
+resource "aws_sns_topic_subscription" "grafana" {
+  topic_arn = aws_sns_topic.monthly_budget.arn
+  protocol  = "https"
+  endpoint  = var.grafana_sns_integration_endpoint
+}
+
 resource "aws_budgets_budget" "monthly_budget" {
   name         = local.budget_name
   budget_type  = "COST"

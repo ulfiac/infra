@@ -9,6 +9,12 @@ variable "aws_account_email" {
   sensitive   = true
 }
 
+variable "grafana_sns_integration_endpoint" {
+  description = "The Grafana integration endpoint for AWS SNS."
+  type        = string
+  sensitive   = true
+}
+
 variable "log_bucket_name" {
   description = "The name of the S3 bucket to store CloudTrail logs."
   type        = string

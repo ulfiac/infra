@@ -41,3 +41,9 @@ resource "aws_sns_topic_subscription" "email" {
   protocol  = "email"
   endpoint  = var.aws_account_email
 }
+
+resource "aws_sns_topic_subscription" "grafana" {
+  topic_arn = aws_sns_topic.cloudwatch_alarms_from_cloudtrail.arn
+  protocol  = "https"
+  endpoint  = var.grafana_sns_integration_endpoint
+}
